@@ -1,34 +1,41 @@
 {
-  "name": "buniyad_portfolio",
+  "name": "buniyadtechz-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run build:mfe && next dev",
+    "build": "npm run build:mfe && next build",
+    "build:mfe": "node microfrontends/contact/scripts/build.mjs",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "images": "node scripts/import-scenes.mjs",
+    "admin:seed": "esbuild scripts/seed-admin.ts --bundle --platform=node --format=esm --packages=external --outfile=.next/seed-admin.mjs && node .next/seed-admin.mjs",
+    "seed": "esbuild scripts/seed-content.ts --bundle --platform=node --format=esm --packages=external --outfile=.next/seed.mjs && node .next/seed.mjs"
   },
   "dependencies": {
-    "@next/third-parties": "^16.1.1",
-    "@vercel/og": "^0.6.8",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.16.0",
-    "lucide-react": "^0.511.0",
-    "motion": "^12.16.0",
-    "next": "^16.1.1",
-    "nodemailer": "^7.0.3",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-icons": "^5.5.0",
-    "react-markdown": "^10.1.0",
-    "tailwind-merge": "^3.3.0",
-    "typewriter-effect": "^2.22.0"
+    "framer-motion": "^13.1.1",
+    "mongoose": "^9.13.4",
+    "next": "^16.5.1",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "24.3.0",
-    "@types/react": "19.1.12",
+    "@types/node": "^20",
+    "@types/pdfkit": "^0.17.7",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
+    "eslint": "^9",
+    "eslint-config-next": "^16.5.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
-    "typescript": "^5.6.3"
-  }
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@11.20.0"
 }

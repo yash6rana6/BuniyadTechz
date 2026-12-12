@@ -1,0 +1,142 @@
+{
+  "home-hero": {
+    "day": "/images/scenes/home-hero-day.webp",
+    "night": "/images/scenes/home-hero-night.webp"
+  },
+  "home-studio": {
+    "day": "/images/scenes/home-studio-day.webp",
+    "night": "/images/scenes/home-studio-night.webp"
+  },
+  "home-connected": {
+    "day": "/images/scenes/home-connected-day.webp",
+    "night": "/images/scenes/home-connected-night.webp"
+  },
+  "about-studio": {
+    "day": "/images/scenes/about-studio-day.webp",
+    "night": "/images/scenes/about-studio-night.webp"
+  },
+  "services-devices": {
+    "day": "/images/scenes/services-devices-day.webp",
+    "night": "/images/scenes/services-devices-night.webp"
+  },
+  "work-products": {
+    "day": "/images/scenes/work-products-day.webp",
+    "night": "/images/scenes/work-products-night.webp"
+  },
+  "clients-review": {
+    "day": "/images/scenes/clients-review-day.webp",
+    "night": "/images/scenes/clients-review-night.webp"
+  },
+  "contact-message": {
+    "day": "/images/scenes/contact-message-day.webp",
+    "night": "/images/scenes/contact-message-night.webp"
+  },
+  "journal-reading": {
+    "day": "/images/scenes/journal-reading-day.webp",
+    "night": "/images/scenes/journal-reading-night.webp"
+  },
+  "stats-overview": {
+    "day": "/images/scenes/stats-overview-day.webp",
+    "night": "/images/scenes/stats-overview-night.webp"
+  },
+  "colophon-design-system": {
+    "day": "/images/scenes/colophon-design-system-day.webp",
+    "night": "/images/scenes/colophon-design-system-night.webp"
+  },
+  "privacy-secure": {
+    "day": "/images/scenes/privacy-secure-day.webp",
+    "night": "/images/scenes/privacy-secure-night.webp"
+  },
+  "terms-agreement": {
+    "day": "/images/scenes/terms-agreement-day.webp",
+    "night": "/images/scenes/terms-agreement-night.webp"
+  },
+  "service-web": {
+    "day": "/images/scenes/service-web-day.webp",
+    "night": "/images/scenes/service-web-night.webp"
+  },
+  "service-ai": {
+    "day": "/images/scenes/service-ai-day.webp",
+    "night": "/images/scenes/service-ai-night.webp"
+  },
+  "service-software": {
+    "day": "/images/scenes/service-software-day.webp",
+    "night": "/images/scenes/service-software-night.webp"
+  },
+  "service-landing": {
+    "day": "/images/scenes/service-landing-day.webp",
+    "night": "/images/scenes/service-landing-night.webp"
+  },
+  "service-admin": {
+    "day": "/images/scenes/service-admin-day.webp",
+    "night": "/images/scenes/service-admin-night.webp"
+  },
+  "service-fullstack": {
+    "day": "/images/scenes/service-fullstack-day.webp",
+    "night": "/images/scenes/service-fullstack-night.webp"
+  },
+  "product-pariksha": {
+    "day": "/images/scenes/product-pariksha-day.webp",
+    "night": "/images/scenes/product-pariksha-night.webp"
+  },
+  "product-school": {
+    "day": "/images/scenes/product-school-day.webp",
+    "night": "/images/scenes/product-school-night.webp"
+  },
+  "article-school-website": {
+    "day": "/images/scenes/article-school-website-day.webp",
+    "night": "/images/scenes/article-school-website-night.webp"
+  },
+  "article-school-erp": {
+    "day": "/images/scenes/article-school-erp-day.webp",
+    "night": "/images/scenes/article-school-erp-night.webp"
+  },
+  "article-portfolio": {
+    "day": "/images/scenes/article-portfolio-day.webp",
+    "night": "/images/scenes/article-portfolio-night.webp"
+  },
+  "journal-topics": {
+    "day": "/images/scenes/journal-topics-day.webp",
+    "night": "/images/scenes/journal-topics-night.webp"
+  },
+  "author-desk": {
+    "day": "/images/scenes/author-desk-day.webp",
+    "night": "/images/scenes/author-desk-night.webp"
+  },
+  "error-missing": {
+    "day": "/images/scenes/error-missing-day.webp",
+    "night": "/images/scenes/error-missing-night.webp"
+  },
+  "error-repair": {
+    "day": "/images/scenes/error-repair-day.webp",
+    "night": "/images/scenes/error-repair-night.webp"
+  },
+  "footer-start": {
+    "day": "/images/scenes/footer-start-day.webp",
+    "night": "/images/scenes/footer-start-night.webp"
+  },
+  "card-web": {
+    "day": "/images/scenes/card-web-day.webp",
+    "night": "/images/scenes/card-web-night.webp"
+  },
+  "card-ai": {
+    "day": "/images/scenes/card-ai-day.webp",
+    "night": "/images/scenes/card-ai-night.webp"
+  },
+  "card-software": {
+    "day": "/images/scenes/card-software-day.webp",
+    "night": "/images/scenes/card-software-night.webp"
+  },
+  "card-landing": {
+    "day": "/images/scenes/card-landing-day.webp",
+    "night": "/images/scenes/card-landing-night.webp"
+  },
+  "card-admin": {
+    "day": "/images/scenes/card-admin-day.webp",
+    "night": "/images/scenes/card-admin-night.webp"
+  },
+  "card-fullstack": {
+    "day": "/images/scenes/card-fullstack-day.webp",
+    "night": "/images/scenes/card-fullstack-night.webp"
+  }
+}
