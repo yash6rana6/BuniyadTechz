@@ -12,8 +12,14 @@ async function nextReference(year: string) {
   const highest = used.reduce((max, reference) => Math.max(max, Number(reference.slice(prefix.length)) || 0), 0);
   return `${prefix}${String(highest + 1).padStart(3, "0")}`;
 }
+// Today's date in India (YYYY-MM-DD), since last working days are Indian calendar dates.
+const todayInIndia = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+// A completion certificate exists only for interns whose last working day is over, and never for revoked records.
+export function certificateAvailable(record: Record<string, unknown>) {
+  return record.kind === "intern" && record.status !== "revoked" && typeof record.endDate === "string" && record.endDate !== "" && record.endDate < todayInIndia();
+}
 function publicData(record: Record<string, unknown>) {
-  return { reference: record.reference, fullName: record.fullName, kind: record.kind, roleTitle: record.roleTitle, department: record.department, offerDate: record.offerDate, joiningDate: record.joiningDate, endDate: record.endDate, workplace: record.workplace, publicNote: record.publicNote, status: record.status };
+  return { reference: record.reference, salutation: record.salutation, fullName: record.fullName, kind: record.kind, roleTitle: record.roleTitle, department: record.department, offerDate: record.offerDate, joiningDate: record.joiningDate, endDate: record.endDate, workplace: record.workplace, publicNote: record.publicNote, status: record.status };
 }
 export const peopleService = {
   async create(raw: unknown) {
@@ -30,7 +36,7 @@ export const peopleService = {
   async get(id: string) {
     const record = await peopleRepository.byId(safeId(id), true);
     if (!record) throw AppError.notFound("Record not found");
-    return { ...publicData(record), id: String(record._id), salutation: record.salutation, compensation: record.compensation, responsibilities: record.responsibilities, verificationToken: record.verificationToken };
+    return { ...publicData(record), id: String(record._id), compensation: record.compensation, responsibilities: record.responsibilities, verificationToken: record.verificationToken };
   },
   async update(id: string, raw: unknown) {
     const input = personInput.partial().parse(raw);
@@ -42,6 +48,11 @@ export const peopleService = {
     if (!/^[A-Za-z0-9_-]{43}$/.test(token)) throw AppError.notFound("Verification record not found");
     const record = await peopleRepository.byTokenHash(createHash("sha256").update(token).digest("hex"));
     if (!record) throw AppError.notFound("Verification record not found");
-    return publicData(record);
+    return { ...publicData(record), certificateAvailable: certificateAvailable(record) };
+  },
+  async certificate(token: string) {
+    const record = await this.verify(token);
+    if (!record.certificateAvailable) throw AppError.notFound("No completion certificate is available for this record yet");
+    return record;
   },
 };

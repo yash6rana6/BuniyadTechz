@@ -3,6 +3,7 @@ import { failure, success } from "@/errors/response";
 import { assertSameOrigin, requireAdmin } from "@/modules/admin/auth";
 import { peopleService } from "./service";
 import { makeOfferLetter } from "./letter";
+import { certificateNumber, makeCertificate } from "./certificate";
 
 async function body(request: Request) {
   const text = await request.text();
@@ -36,4 +37,12 @@ export async function downloadLetter(_request: Request, context: { params: Promi
 export async function verifyPerson(_request: Request, context: { params: Promise<{ token: string }> }) {
   try { return success(await peopleService.verify((await context.params).token)); }
   catch (error) { return failure(error); }
+}
+export async function downloadCertificate(_request: Request, context: { params: Promise<{ token: string }> }) {
+  try {
+    const token = (await context.params).token;
+    const record = await peopleService.certificate(token);
+    const pdf = await makeCertificate(record, token);
+    return new Response(new Uint8Array(pdf), { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${certificateNumber(record.reference).replaceAll("/", "-")}-certificate.pdf"`, "Cache-Control": "no-store" } });
+  } catch (error) { return failure(error); }
 }
