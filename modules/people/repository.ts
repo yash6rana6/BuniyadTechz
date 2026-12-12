@@ -15,6 +15,12 @@ export const peopleRepository = {
     await connectDatabase();
     return Person.findById(id).select(token ? "+verificationToken" : "").lean();
   },
+  async referencesStartingWith(prefix: string) {
+    await connectDatabase();
+    const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const records = await Person.find({ reference: { $regex: `^${escaped}` } }).select("reference").lean<{ reference: string }[]>();
+    return records.map((record) => record.reference);
+  },
   async byTokenHash(hash: string) {
     await connectDatabase();
     return Person.findOne({ verificationTokenHash: hash }).lean();

@@ -30,7 +30,7 @@ export async function downloadLetter(_request: Request, context: { params: Promi
     await requireAdmin();
     const record = await peopleService.get((await context.params).id);
     const pdf = await makeOfferLetter(record);
-    return new Response(new Uint8Array(pdf), { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${record.reference}-offer.pdf"`, "Cache-Control": "no-store" } });
+    return new Response(new Uint8Array(pdf), { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${String(record.reference).replaceAll("/", "-")}-offer.pdf"`, "Cache-Control": "no-store" } });
   } catch (error) { return failure(error); }
 }
 export async function verifyPerson(_request: Request, context: { params: Promise<{ token: string }> }) {

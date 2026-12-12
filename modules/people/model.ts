@@ -1,6 +1,7 @@
 import mongoose, { Schema } from "mongoose";
 
 const schema = new Schema({
+  salutation: String,
   fullName: { type: String, required: true },
   kind: { type: String, enum: ["intern", "employee"], required: true },
   roleTitle: { type: String, required: true },
