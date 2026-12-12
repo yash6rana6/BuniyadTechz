@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { resolveSrv } from "node:dns/promises";
 import { getEnv } from "./env";
 import { AppError } from "@/errors/AppError";
 
@@ -18,22 +17,12 @@ export async function connectDatabase() {
   if (cache.connection) return cache.connection;
   cache.promise ??= (async () => {
     const uri = getEnv().MONGODB_URI;
-    if (uri.startsWith("mongodb+srv://")) {
-      const host = new URL(uri).hostname;
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      try {
-        await Promise.race([
-          resolveSrv(`_mongodb._tcp.${host}`),
-          new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("DNS timeout")), 6000); }),
-        ]);
-      } catch {
-        throw AppError.unavailable("MongoDB DNS lookup failed. Check network access and the Atlas connection URI.");
-      } finally { if (timer) clearTimeout(timer); }
-    }
     try {
-      return await mongoose.connect(uri, { serverSelectionTimeoutMS: 8_000, connectTimeoutMS: 8_000 });
-    } catch {
-      throw AppError.unavailable("MongoDB connection failed. Check network access and Atlas IP access settings.");
+      return await mongoose.connect(uri, { serverSelectionTimeoutMS: 10_000, connectTimeoutMS: 10_000 });
+    } catch (error) {
+      const reason = error instanceof Error ? error.name : "UnknownError";
+      console.error("MongoDB connection failed", { reason });
+      throw AppError.unavailable("Database unavailable. Check the Vercel environment, Atlas connection string, and Atlas network access.");
     }
   })();
   try {
