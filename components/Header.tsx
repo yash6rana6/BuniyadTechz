@@ -27,7 +27,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         aria-label={`${site.brand} home`}
         onClick={close}
       >
-        <Image src={site.logo} alt="" width={42} height={42} />
+        <span className="brand-logo" aria-hidden="true"><Image src={site.logo} alt="" width={42} height={42} /></span>
         <span>
           {site.brandParts.first} <em>{site.brandParts.second}</em>
         </span>

@@ -74,3 +74,10 @@
 .sample-team-view li span { color:#537262; }
 @media(max-width:620px){.sample-frame-head{display:flex;padding:16px}.sample-frame-head h3{margin:0}.sample-frame-live{font-size:0;padding:8px}.sample-frame-live i{margin:0}.sample-frame-body{padding:15px}.sample-frame-note{padding:12px 15px}.sample-admin-controls{grid-template-columns:1fr 135px}.sample-table-wrap th,.sample-table-wrap td{padding:9px 6px;font-size:10px}.sample-table-wrap th{font-size:8px}.sample-metrics strong{font-size:20px}.sample-ai-grid,.sample-booking-grid{grid-template-columns:1fr}.sample-progress{grid-template-columns:1fr}.landing-preview{grid-template-columns:1fr}}
 @media(max-width:430px){.sample-admin-controls{grid-template-columns:1fr}.sample-table-wrap table{min-width:430px}}
+/* The source mark has a black canvas. In light mode, use its luminance as a mask
+   so only the ornament remains and the header surface shows through. */
+.brand-logo { position:relative; display:grid; place-items:center; width:43px; height:43px; flex:none; }
+.brand-logo img { display:block; background:transparent; border-radius:0; padding:0; width:43px; height:43px; }
+html:not([data-theme="dark"]) .brand-logo img { opacity:0; }
+html:not([data-theme="dark"]) .brand-logo::after { content:""; position:absolute; inset:2px; background:#55431f; -webkit-mask-image:url('/logo.webp'); mask-image:url('/logo.webp'); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-position:center; mask-position:center; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; mask-mode:luminance; }
+html[data-theme="dark"] .brand-logo img { background:transparent; }
